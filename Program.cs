@@ -22,8 +22,16 @@ while (option != 4)
             string itemName = Console.ReadLine();
             Console.WriteLine("What is the category of the item?");
             string itemCategory = Console.ReadLine();
+            int itemQuantity;
             Console.WriteLine("What is the quantity of the item?");
-            int itemQuantity = int.Parse(Console.ReadLine());
+            if (int.TryParse(Console.ReadLine(), out itemQuantity) && itemQuantity > 0)
+            {
+            }
+            else
+            {
+                Console.WriteLine("Sorry. That entry didn't work. Please try creating the item again.");
+                continue;
+            }
             Console.WriteLine("What is the expiration date of the item?");
             string expirationDate = Console.ReadLine();
 
@@ -31,7 +39,7 @@ while (option != 4)
             foodList.Add(item);
         }
 
-        if (option == 2)
+        else if (option == 2)
         {
             Console.WriteLine("What is the name of the item you want to remove?");
             string removeName = (Console.ReadLine());
@@ -40,12 +48,20 @@ while (option != 4)
             else Console.WriteLine("Sorry, that item does not exist.");
         }
 
-        if (option == 3)
+        else if (option == 3)
         {
-            for (int i = 0; i < foodList.Count; i++)
+            if (foodList.Count > 0)
             {
-                Console.WriteLine(foodList[i].itemName + "; " + foodList[i].itemQuantity + "; " + foodList[i].itemCategory + "; " + foodList[i].expirationDate);
+                for (int i = 0; i < foodList.Count; i++)
+                {
+                    Console.WriteLine(foodList[i].itemName + "; " + foodList[i].itemQuantity + "; " + foodList[i].itemCategory + "; " + foodList[i].expirationDate);
+                }
             }
+            else
+            {
+                Console.WriteLine("Inventory is empty!");
+            }
+
         }
 
         else if (option == 4)
