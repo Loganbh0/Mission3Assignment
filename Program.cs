@@ -1,4 +1,8 @@
-﻿int option = 0;
+﻿using Mission3Assignment;
+using System.ComponentModel;
+
+int option = 0;
+List<FoodItem> foodList = new List<FoodItem>();
 
 while (option != 4)
 {
@@ -14,22 +18,40 @@ while (option != 4)
     {
         if (option == 1)
         {
+            Console.WriteLine("What is the name of the item?");
+            string itemName = Console.ReadLine();
+            Console.WriteLine("What is the category of the item?");
+            string itemCategory = Console.ReadLine();
+            Console.WriteLine("What is the quantity of the item?");
+            int itemQuantity = int.Parse(Console.ReadLine());
+            Console.WriteLine("What is the expiration date of the item?");
+            string expirationDate = Console.ReadLine();
 
+            FoodItem item = new FoodItem(itemName, itemCategory, itemQuantity, expirationDate);
+            foodList.Add(item);
         }
 
         if (option == 2)
         {
-
+            Console.WriteLine("What is the name of the item you want to remove?");
+            string removeName = (Console.ReadLine());
+            FoodItem found = foodList.Find(item => item.itemName == removeName);
+            if (found != null) foodList.Remove(found);
+            else Console.WriteLine("Sorry, that item does not exist.");
         }
 
         if (option == 3)
         {
-
+            for (int i = 0; i < foodList.Count; i++)
+            {
+                Console.WriteLine(foodList[i].itemName + "; " + foodList[i].itemQuantity + "; " + foodList[i].itemCategory + "; " + foodList[i].expirationDate);
+            }
         }
 
-        if (option == 4)
+        else if (option == 4)
         {
-
+            Console.WriteLine("Thank you for using the Food Bank Inventory System!");
+            return;
         }
     }
     else
